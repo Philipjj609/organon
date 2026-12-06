@@ -7085,6 +7085,130 @@ mod territory_tests {
         }
     }
 
+    /// The connector audit of 6 Dec: connector tools that cross a line asked for nothing.
+    #[test]
+    fn the_connector_audit_tools_ask() {
+        let p = territory();
+        for (tool, class) in [
+            ("mcp__claude_ai_Vercel__add_route", "deploy"),
+            ("mcp__claude_ai_Vercel__edit_route", "deploy"),
+            ("mcp__claude_ai_Vercel__update_route_versions", "deploy"),
+            ("mcp__claude_ai_Vercel__stage_redirects", "deploy"),
+            (
+                "mcp__claude_ai_Vercel__update_bulk_redirect_version",
+                "deploy",
+            ),
+            ("mcp__claude_ai_Vercel__patch_edge_config_items", "deploy"),
+            (
+                "mcp__claude_ai_Vercel__restore_edge_config_backup",
+                "deploy",
+            ),
+            (
+                "mcp__claude_ai_Vercel__update_rolling_release_config",
+                "deploy",
+            ),
+            (
+                "mcp__claude_ai_Vercel__update_attack_challenge_mode",
+                "deploy",
+            ),
+            (
+                "mcp__claude_ai_Vercel__accept_project_transfer_request",
+                "deploy",
+            ),
+            ("mcp__claude_ai_Claude_Docs__delete", "destroy"),
+            ("mcp__gemini-notebook-mcp__notebook_delete", "destroy"),
+            ("mcp__gemini-notebook-mcp__source_delete", "destroy"),
+            ("mcp__gemini-notebook-mcp__studio_delete", "destroy"),
+            ("mcp__gemini-notebook-mcp__collection_delete", "destroy"),
+            ("mcp__claude_ai_Vercel__revoke_kms_signing_key", "destroy"),
+            ("mcp__claude_ai_Vercel__get_access_to_vercel_url", "secrets"),
+            ("mcp__claude_ai_Vercel__create_kms_signing_key", "secrets"),
+            ("mcp__claude_ai_Vercel__activate_kms_signing_key", "secrets"),
+            ("mcp__claude_ai_Vercel__create_kms_issuer", "secrets"),
+            ("mcp__claude_ai_Vercel__update_kms_issuer", "secrets"),
+            ("mcp__claude_ai_Vercel__create_kms_issuer_policy", "secrets"),
+            ("mcp__claude_ai_Vercel__update_kms_issuer_policy", "secrets"),
+            ("mcp__claude_ai_Vercel__create_git_project", "paid"),
+            ("mcp__claude_ai_Vercel__create_storage_stores_blob", "paid"),
+            ("mcp__claude_ai_Vercel__create_edge_config", "paid"),
+            ("mcp__claude_ai_Vercel__upsert_ai_gateway_budget", "paid"),
+            (
+                "mcp__claude_ai_Vercel__upsert_ai_gateway_budget_default",
+                "paid",
+            ),
+            ("mcp__claude_ai_Google_Drive__request_access", "send"),
+            ("mcp__claude_ai_Vercel__schedule_board_message", "send"),
+            ("mcp__claude_ai_Vercel__edit_board_message", "send"),
+            ("mcp__claude_ai_Vercel__test_drain", "send"),
+            ("mcp__claude_ai_Vercel__upload_file", "send"),
+            ("mcp__claude_ai_Vercel__upload_artifact", "send"),
+            // Fix 1 (lead's rulings): modes the hook cannot see, so the tool asks by name.
+            ("mcp__claude_ai_Vercel__create_trace_session", "secrets"),
+            ("mcp__claude_ai_Vercel__create_sandboxes_v2", "paid"),
+            ("mcp__claude_ai_Vercel__create_sandboxes_v3", "paid"),
+            ("mcp__claude_ai_Vercel__create_sandboxes_v4", "paid"),
+            (
+                "mcp__claude_ai_Vercel__create_sandboxes_sessions_by_session_id_snapshot_v2",
+                "paid",
+            ),
+            (
+                "mcp__claude_ai_Vercel__create_sandboxes_sessions_by_session_id_snapshot_v3",
+                "paid",
+            ),
+            ("mcp__claude_ai_Vercel__open_sandbox_desktop", "paid"),
+            ("mcp__claude_ai_Vercel__extend_session_timeout", "paid"),
+            ("mcp__claude_ai_Vercel__fork_drive", "paid"),
+            ("mcp__claude_ai_Vercel__get_or_create_drive", "paid"),
+            ("mcp__claude_ai_Vercel__update_sandbox", "paid"),
+            ("mcp__claude_ai_Vercel__get_named_sandbox", "paid"),
+            (
+                "mcp__claude_ai_Vercel__generate_ai_gateway_decision",
+                "paid",
+            ),
+            (
+                "mcp__claude_ai_Vercel__generate_ai_gateway_extraction",
+                "paid",
+            ),
+            ("mcp__claude_ai_Vercel__generate_ai_gateway_image", "paid"),
+            ("mcp__claude_ai_Vercel__generate_ai_gateway_text", "paid"),
+            ("mcp__claude_ai_Vercel__write_session_files", "send"),
+            ("mcp__claude_ai_Google_Drive__create_file", "send"),
+            ("mcp__claude_ai_Google_Drive__copy_file", "send"),
+            ("mcp__claude_ai_Penpot__execute_code", "send"),
+            ("mcp__claude_ai_Vercel__run_session_command", "deploy"),
+            ("mcp__claude_ai_Supabase__run_notebook", "deploy"),
+            ("mcp__claude_ai_Supabase__rebase_branch", "deploy"),
+            (
+                "mcp__claude_ai_Vercel__upsert_connector_project_connection",
+                "deploy",
+            ),
+        ] {
+            let v = p.decide(Action::Tool(tool));
+            assert_eq!(v.decision, Decision::Ask, "{tool}");
+            assert_eq!(v.class.as_deref(), Some(class), "{tool}");
+        }
+        // Reads, drafts, labels and listing stay quiet.
+        for tool in [
+            "mcp__claude_ai_Gmail__create_draft",
+            "mcp__claude_ai_Gmail__label_message",
+            "mcp__claude_ai_Vercel__list_project_routes",
+            "mcp__claude_ai_Vercel__get_kms_issuer",
+            "mcp__gemini-notebook-mcp__notebook_list",
+            // Ruling 6: unsent drafts, restorable clears, his own docs, a consent link.
+            "mcp__claude_ai_Gmail__update_draft",
+            "mcp__claude_ai_Google_Sheets__batch_clear_values",
+            "mcp__claude_ai_Claude_Docs__update",
+            "mcp__claude_ai_Claude_Docs__batch",
+            "mcp__claude_ai_Vercel__authorize_team_access",
+        ] {
+            assert_eq!(
+                p.decide(Action::Tool(tool)).decision,
+                Decision::Allow,
+                "{tool}"
+            );
+        }
+    }
+
     /// The re-check's 1.4: a push to a remote that is not his, or that cannot be known, a
     /// copy to a host, and the two `gh api` forms that write without a method flag.
     #[test]

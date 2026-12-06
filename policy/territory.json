@@ -168,6 +168,12 @@
       "reason": "Resets a database branch: its data is gone. Philip's line: deletes that can't be undone."
     },
     {
+      "tool": "mcp__*_delete|mcp__*__revoke_kms_signing_key",
+      "decision": "ask",
+      "class": "destroy",
+      "reason": "Deletes a document, notebook, source or collection, or revokes a signing key: nothing undoes it. Philip's line: deletes that can't be undone."
+    },
+    {
       "command": "rm -*R*",
       "decision": "ask",
       "class": "delete",
@@ -383,7 +389,7 @@
       "class": "deploy"
     },
     {
-      "tool": "mcp__*__request_rollback|mcp__*__assign_alias|mcp__*__start_rolling_release|mcp__*__complete_rolling_release|mcp__*__approve_rolling_release_stage|mcp__*__promote*|mcp__*__execute_sql|mcp__*__replace_domain_dns_records|mcp__*__update_record|mcp__*__add_project_domain|mcp__*__pause_project|mcp__*__put_firewall_config|mcp__*__create_record|mcp__*__update_firewall_config|mcp__*__update_drain|mcp__*__update_project|mcp__*__unpause_project|mcp__*__update_project_protection_bypass|mcp__*__patch_url_protection_bypass|mcp__*__stage_routes|mcp__*__restore_redirects|mcp__*__update_edge_config",
+      "tool": "mcp__*__request_rollback|mcp__*__assign_alias|mcp__*__start_rolling_release|mcp__*__complete_rolling_release|mcp__*__approve_rolling_release_stage|mcp__*__promote*|mcp__*__execute_sql|mcp__*__replace_domain_dns_records|mcp__*__update_record|mcp__*__add_project_domain|mcp__*__pause_project|mcp__*__put_firewall_config|mcp__*__create_record|mcp__*__update_firewall_config|mcp__*__update_drain|mcp__*__update_project|mcp__*__unpause_project|mcp__*__update_project_protection_bypass|mcp__*__patch_url_protection_bypass|mcp__*__stage_routes|mcp__*__restore_redirects|mcp__*__update_edge_config|mcp__*__add_route|mcp__*__edit_route|mcp__*__update_route_versions|mcp__*__stage_redirects|mcp__*__update_bulk_redirect_version|mcp__*__patch_edge_config_items|mcp__*__restore_edge_config_backup|mcp__*__update_rolling_release_config|mcp__*__update_attack_challenge_mode|mcp__*__accept_project_transfer_request|mcp__*__upsert_connector_project_connection|mcp__*__run_session_command|mcp__*__run_notebook|mcp__*__rebase_branch",
       "decision": "ask",
       "reason": "Changes what is live (an alias, a rollback, a rolling release, a domain or its DNS, the firewall, a paused project) or a live database. Philip's line: deploys to production.",
       "class": "deploy"
@@ -557,7 +563,7 @@
       "class": "secrets"
     },
     {
-      "tool": "mcp__*__create_edge_function_secret|mcp__*__get_project_env|mcp__*__filter_project_envs|mcp__*__get_shared_env_var|mcp__*__create_ai_gateway_api_key|mcp__*__create_edge_config_token|mcp__*__get_edge_config_token*|mcp__*__create_sdk_key|mcp__*__list_feature_flag_sdk_keys|mcp__*__save_auth_tokens|mcp__*__get_publishable_keys",
+      "tool": "mcp__*__create_edge_function_secret|mcp__*__get_project_env|mcp__*__filter_project_envs|mcp__*__get_shared_env_var|mcp__*__create_ai_gateway_api_key|mcp__*__create_edge_config_token|mcp__*__get_edge_config_token*|mcp__*__create_sdk_key|mcp__*__list_feature_flag_sdk_keys|mcp__*__save_auth_tokens|mcp__*__get_publishable_keys|mcp__*__get_access_to_vercel_url|mcp__*__create_kms_signing_key|mcp__*__activate_kms_signing_key|mcp__*__create_kms_issuer|mcp__*__update_kms_issuer|mcp__*__create_kms_issuer_policy|mcp__*__update_kms_issuer_policy|mcp__*__create_trace_session",
       "decision": "ask",
       "reason": "Secret values must not enter an agent's context. Philip's line: secrets.",
       "class": "secrets"
@@ -581,7 +587,7 @@
       "class": "paid"
     },
     {
-      "tool": "mcp__*__create_or_transfer_domain|mcp__*__create_branch|mcp__*__restore_project",
+      "tool": "mcp__*__create_or_transfer_domain|mcp__*__create_branch|mcp__*__restore_project|mcp__*__create_git_project|mcp__*__create_storage_stores_blob|mcp__*__create_edge_config|mcp__*__upsert_ai_gateway_budget|mcp__*__upsert_ai_gateway_budget_default|mcp__*__create_sandboxes_*|mcp__*__open_sandbox_desktop|mcp__*__extend_session_timeout|mcp__*__fork_drive|mcp__*__get_or_create_drive|mcp__*__update_sandbox|mcp__*__get_named_sandbox|mcp__*__generate_ai_gateway_*",
       "decision": "ask",
       "reason": "Spends money or starts a paid service. Philip's line: payments.",
       "class": "paid"
@@ -721,7 +727,7 @@
       "sends": true
     },
     {
-      "tool": "mcp__*__share_*|mcp__*__notebook_share_*|mcp__*calendar*__create_event|mcp__*calendar*__update_event|mcp__*__respond_to_event|mcp__*__reply_to_*|mcp__*__submit_feedback|mcp__*__start_board_thread|mcp__*__react*|mcp__*__add_toolbar_reaction|mcp__*__edit_toolbar_message|mcp__*__create_drain",
+      "tool": "mcp__*__share_*|mcp__*__notebook_share_*|mcp__*calendar*__create_event|mcp__*calendar*__update_event|mcp__*__respond_to_event|mcp__*__reply_to_*|mcp__*__submit_feedback|mcp__*__start_board_thread|mcp__*__react*|mcp__*__add_toolbar_reaction|mcp__*__edit_toolbar_message|mcp__*__create_drain|mcp__*__request_access|mcp__*__schedule_board_message|mcp__*__edit_board_message|mcp__*__test_drain|mcp__*__upload_file|mcp__*__upload_artifact|mcp__*__write_session_files|mcp__*drive*__create_file|mcp__*drive*__copy_file|mcp__*penpot*__execute_code",
       "decision": "ask",
       "reason": "Sends something outside (a post, a message, an upload). Philip's line (23 Nov); exceptions are agreed with him one at a time, in `agreed`.",
       "class": "send"
