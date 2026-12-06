@@ -7142,6 +7142,46 @@ mod territory_tests {
             ("mcp__claude_ai_Vercel__test_drain", "send"),
             ("mcp__claude_ai_Vercel__upload_file", "send"),
             ("mcp__claude_ai_Vercel__upload_artifact", "send"),
+            // Fix 1 (lead's rulings): modes the hook cannot see, so the tool asks by name.
+            ("mcp__claude_ai_Vercel__create_trace_session", "secrets"),
+            ("mcp__claude_ai_Vercel__create_sandboxes_v2", "paid"),
+            ("mcp__claude_ai_Vercel__create_sandboxes_v3", "paid"),
+            ("mcp__claude_ai_Vercel__create_sandboxes_v4", "paid"),
+            (
+                "mcp__claude_ai_Vercel__create_sandboxes_sessions_by_session_id_snapshot_v2",
+                "paid",
+            ),
+            (
+                "mcp__claude_ai_Vercel__create_sandboxes_sessions_by_session_id_snapshot_v3",
+                "paid",
+            ),
+            ("mcp__claude_ai_Vercel__open_sandbox_desktop", "paid"),
+            ("mcp__claude_ai_Vercel__extend_session_timeout", "paid"),
+            ("mcp__claude_ai_Vercel__fork_drive", "paid"),
+            ("mcp__claude_ai_Vercel__get_or_create_drive", "paid"),
+            ("mcp__claude_ai_Vercel__update_sandbox", "paid"),
+            ("mcp__claude_ai_Vercel__get_named_sandbox", "paid"),
+            (
+                "mcp__claude_ai_Vercel__generate_ai_gateway_decision",
+                "paid",
+            ),
+            (
+                "mcp__claude_ai_Vercel__generate_ai_gateway_extraction",
+                "paid",
+            ),
+            ("mcp__claude_ai_Vercel__generate_ai_gateway_image", "paid"),
+            ("mcp__claude_ai_Vercel__generate_ai_gateway_text", "paid"),
+            ("mcp__claude_ai_Vercel__write_session_files", "send"),
+            ("mcp__claude_ai_Google_Drive__create_file", "send"),
+            ("mcp__claude_ai_Google_Drive__copy_file", "send"),
+            ("mcp__claude_ai_Penpot__execute_code", "send"),
+            ("mcp__claude_ai_Vercel__run_session_command", "deploy"),
+            ("mcp__claude_ai_Supabase__run_notebook", "deploy"),
+            ("mcp__claude_ai_Supabase__rebase_branch", "deploy"),
+            (
+                "mcp__claude_ai_Vercel__upsert_connector_project_connection",
+                "deploy",
+            ),
         ] {
             let v = p.decide(Action::Tool(tool));
             assert_eq!(v.decision, Decision::Ask, "{tool}");
@@ -7154,6 +7194,12 @@ mod territory_tests {
             "mcp__claude_ai_Vercel__list_project_routes",
             "mcp__claude_ai_Vercel__get_kms_issuer",
             "mcp__gemini-notebook-mcp__notebook_list",
+            // Ruling 6: unsent drafts, restorable clears, his own docs, a consent link.
+            "mcp__claude_ai_Gmail__update_draft",
+            "mcp__claude_ai_Google_Sheets__batch_clear_values",
+            "mcp__claude_ai_Claude_Docs__update",
+            "mcp__claude_ai_Claude_Docs__batch",
+            "mcp__claude_ai_Vercel__authorize_team_access",
         ] {
             assert_eq!(
                 p.decide(Action::Tool(tool)).decision,
